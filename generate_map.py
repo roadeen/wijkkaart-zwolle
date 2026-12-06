@@ -172,9 +172,12 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-const map = L.map('map', { preferCanvas: true, zoomControl: true });
+const map = L.map('map', { preferCanvas: true, zoomControl: true, maxZoom: 20 });
 L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png' + (CARTO_KEY ? '?key=' + CARTO_KEY : ''), {
   attribution: '&copy; OpenStreetMap contributors &copy; CARTO &middot; adressen: BAG/PDOK',
+  // CARTO levert tegels t/m zoom 18 (daarboven 403 = grijs scherm).
+  // Leaflet vergroot de zoom-18-tegels voor zoom 19 en 20.
+  maxNativeZoom: 18,
   maxZoom: 20
 }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
