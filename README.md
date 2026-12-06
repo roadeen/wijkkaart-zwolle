@@ -9,6 +9,6 @@ Gebaseerd op [roadeen/wijkkaart](https://github.com/roadeen/wijkkaart) (Rotterda
 Voor meer info: [Handleiding](https://docs.google.com/document/d/1Q5XSV7OAbi-KI_ccpiQe9qmEtWwnw_-_6Lv6Q40Ud6Y/edit?tab=t.0)
 
 
-#⚠️ De kaart is openbaar. Alles in `Opmerkingen` is voor iedereen met de link te lezen:
+# De kaart is openbaar. Alles in `Opmerkingen` is voor iedereen met de link te lezen:
 # zet er dus geen namen of andere persoonsgegevens in.
 
