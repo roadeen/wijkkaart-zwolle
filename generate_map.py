@@ -33,8 +33,8 @@ import pandas as pd
 # ----------------------------
 # 1. Instellingen
 # ----------------------------
-SHEET_NAME = os.environ.get("SHEET_NAME", "Adressen_Checklist_Zwolle")
-SHEET_ID = os.environ.get("SHEET_ID")
+SHEET_NAME = os.environ.get("SHEET_NAME") or "Adressen_Checklist_Zwolle"
+SHEET_ID = os.environ.get("SHEET_ID") or None
 WORKSHEET = "Master_Sheet"
 CARTO_API_KEY = os.environ.get("CARTO_API_KEY", "")
 TITEL = "Wijkkaart Zwolle"
