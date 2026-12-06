@@ -1,6 +1,6 @@
 # Wijkkaart Zwolle
 
-Interactieve kaart van alle ~70.000 adressen in Zwolle. Teams vinken adressen af in een
+Interactieve kaart van alle ~63.000 woonadressen in Zwolle. Teams vinken adressen af in een
 Google Sheet. Elk uur haalt een GitHub Action de sheet op en publiceert een verse kaart op
 GitHub Pages: groen = klaar, rood = nog te doen, paarse rand = er staat een opmerking.
 
@@ -24,8 +24,8 @@ PDOK BAG + CBS ──fetch_adressen.py──▶ Excel ──(eenmalig importeren
 
 - **Geen BAG-download van enkele GB's.** De adressen komen rechtstreeks van de PDOK API en zijn altijd actueel. Statussen zoals "gevormd" (nog in aanbouw) en "ingetrokken" worden overgeslagen.
 - **Wijk en buurt** komen uit de officiële CBS-indeling (2025) in plaats van uit de postcode.
-- **Eén marker per gebouw** (BAG-pand): alle woningen in een flat staan samen in één popup.
-- **Lichte kaart.** De folium-versie zou met 70.000 adressen tientallen MB's worden; deze kaart is ~3 MB doordat popups pas bij een klik worden opgebouwd.
+- **Alleen woningen**: adressen met gebruiksdoel `woonfunctie` (ook gemengd, zoals een woning boven een winkel).
+- **Lichte kaart.** De folium-versie zou met 63.000 adressen tientallen MB's worden; deze kaart is ~3 MB doordat popups pas bij een klik worden opgebouwd.
 - **Publiceren via GitHub Pages Actions** in plaats van `index.html` via de API te committen. Daardoor is geen `GITHUB_TOKEN`-secret nodig en groeit de repo niet elk uur.
 
 ## Kolommen in de sheet
@@ -34,11 +34,10 @@ PDOK BAG + CBS ──fetch_adressen.py──▶ Excel ──(eenmalig importeren
 |---|---|
 | `Wijk`, `Buurt` | CBS-indeling |
 | `Adres`, `postcode` | |
-| `Gebruiksdoel` | bv. woonfunctie, winkelfunctie: handig om op te filteren |
 | `Afgevinkt` | `Ja` of `Nee` (een selectievakje werkt ook) |
 | `Opmerkingen` | vrije tekst; verschijnt in de popup en geeft de marker een paarse rand |
 | `lat`, `lon` | niet aanpassen |
-| `bag_id`, `pand_id` | niet aanpassen; `pand_id` bepaalt welke adressen samen één marker vormen |
+| `pand_id` | niet aanpassen; bepaalt welke adressen samen één marker (gebouw) vormen. Mag verborgen worden in Sheets. |
 
 > ⚠️ De kaart is openbaar. Alles in `Opmerkingen` is voor iedereen met de link te lezen:
 > zet er geen namen of andere persoonsgegevens in.
@@ -53,7 +52,7 @@ python -m venv .venv
 .venv/bin/python fetch_adressen.py
 ```
 
-Om alleen woningen mee te nemen: zet `ALLEEN_WONINGEN = True` in `fetch_adressen.py`.
+Om alle adressen mee te nemen (ook winkels, kantoren, enz.): zet `ALLEEN_WONINGEN = False` in `fetch_adressen.py`.
 
 ### 2. Google Sheet
 

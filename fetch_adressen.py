@@ -33,8 +33,9 @@ UITGESLOTEN_STATUS = {
     "Verblijfsobject ingetrokken",
     "Verblijfsobject ten onrechte opgevoerd",
 }
-# Zet op True om alleen woningen (gebruiksdoel bevat 'woonfunctie') mee te nemen.
-ALLEEN_WONINGEN = False
+# Alleen woningen: verblijfsobjecten waarvan het gebruiksdoel 'woonfunctie' bevat
+# (ook gemengd, bv. 'winkelfunctie,woonfunctie'). Zet op False voor alle adressen.
+ALLEEN_WONINGEN = True
 
 BAG_WFS = "https://service.pdok.nl/lv/bag/wfs/v2_0"
 CBS_API = f"https://api.pdok.nl/cbs/wijken-en-buurten-{CBS_JAAR}/ogc/v1/collections"
@@ -176,12 +177,11 @@ def main():
             "Buurt": zoek_gebied(lon, lat, buurten),
             "Adres": f"{p['openbare_ruimte']} {nr}" + (f" {toev}" if toev else ""),
             "postcode": p.get("postcode") or "",
-            "Gebruiksdoel": p.get("gebruiksdoel") or "",
             "Afgevinkt": "Nee",
             "Opmerkingen": "",
             "lat": round(lat, 7),
             "lon": round(lon, 7),
-            "bag_id": p["identificatie"],
+            # Bepaalt welke adressen op de kaart samen één marker (gebouw) vormen.
             "pand_id": p.get("pandidentificatie") or "",
             # alleen voor sorteren
             "_straat": p["openbare_ruimte"],
