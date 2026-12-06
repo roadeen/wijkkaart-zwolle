@@ -1,0 +1,10 @@
+# Geheimen: NOOIT committen
+credentials.json
+*.json.key
+.env
+
+.venv/
+__pycache__/
+site/
+*.xlsx
+__pycache__/
