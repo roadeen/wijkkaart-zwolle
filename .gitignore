@@ -8,3 +8,5 @@ __pycache__/
 site/
 *.xlsx
 __pycache__/
+service account key/
+*.json
